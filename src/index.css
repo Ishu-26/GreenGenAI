@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.greengen-canvas-bg {
+  background: radial-gradient(
+    circle at 55% 22%,
+    #D1FAE5 0%,
+    #E7F8EE 35%,
+    #F5FBF8 66%,
+    #FFFFFF 100%
+  );
+  background-attachment: fixed;
+}
+
+.dark .greengen-canvas-bg {
+  background: radial-gradient(
+    circle at 55% 22%,
+    #146342 0%,
+    #0E4E34 42%,
+    #0A3C28 76%,
+    #083120 100%
+  );
+  background-attachment: fixed;
+}
+
+.greengen-orb-card-bg {
+  background: radial-gradient(
+    circle at 38% 52%,
+    #C6F6D5 0%,
+    #E6F9EE 38%,
+    #F5FBF7 70%,
+    #FFFFFF 100%
+  );
+}
+
+.dark .greengen-orb-card-bg {
+  background: radial-gradient(
+    circle at 38% 52%,
+    #186E4A 0%,
+    #0E5035 48%,
+    #093A26 100%
+  );
+}
+
+.greengen-radial-glow {
+  background: radial-gradient(
+    circle at center,
+    #FDE047 0%,
+    #A3E635 30%,
+    #10B981 62%,
+    #0B4930 100%
+  );
+}
+
+.greengen-card-glow {
+  background: radial-gradient(
+    circle at top right,
+    rgba(253, 224, 71, 0.14) 0%,
+    rgba(16, 185, 129, 0.1) 42%,
+    transparent 75%
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 91, 67, 0.45);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.65);
+}

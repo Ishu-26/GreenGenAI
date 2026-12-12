@@ -1,0 +1,6 @@
+{
+  "name": "GreenGenAI",
+  "description": "Environmental Intelligence for Generative AI — Measure, understand, and optimize the energy, carbon, water, and lifecycle footprint of enterprise AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

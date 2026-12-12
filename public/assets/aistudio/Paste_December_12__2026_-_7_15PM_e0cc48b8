@@ -1,0 +1,1922 @@
+# MASTER DEVELOPMENT PROMPT — GREENGENAI
+
+## 1. Project identity and objective
+
+Build a polished, enterprise-grade, full-stack-ready frontend application called **GreenGenAI — Environmental Intelligence for Generative AI**.
+
+GreenGenAI is an environmental impact monitoring, measurement, analysis and optimization platform for enterprises such as Allianz and their customers.
+
+The platform must help organizations:
+
+1. Monitor the environmental impact of their Generative AI applications.
+2. Measure and estimate AI energy consumption.
+3. Calculate associated carbon emissions (CO₂e).
+4. Track water consumption and water-related impact.
+5. Evaluate environmental impact across the AI lifecycle.
+6. Compare different AI models based on energy, emissions, quality, latency and cost.
+7. Recommend lower-impact AI models and workflows without compromising output quality.
+8. Compare AI-assisted processes against traditional non-AI processes.
+9. Simulate environmental savings from optimization strategies.
+10. Generate environmental impact reports.
+
+This must be a functional frontend prototype, not a static landing page or a collection of nonfunctional dashboard screenshots.
+
+Build the complete frontend with realistic interactions, consistent sample data, navigation, charts, tables, filters, forms, modals and working demo workflows.
+
+**IMPORTANT ARCHITECTURE RULE:**
+
+The actual production backend will be developed separately using Java Spring Boot in IntelliJ IDEA.
+
+Do NOT build the production backend using Node.js, Express, Firebase or another backend framework.
+
+Do NOT create a competing backend architecture.
+
+Your responsibility is to develop the complete React frontend and prepare it for integration with an external Java Spring Boot REST API.
+
+---
+
+# 2. Technology stack
+
+Use:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts for charts
+- Lucide React for icons
+- React Router for navigation
+- Axios for HTTP requests
+- React Hook Form for forms
+- Zod for validation
+- date-fns for date formatting
+
+Use reusable components, a modular architecture and strongly typed TypeScript interfaces.
+
+Avoid putting the entire application inside one large component.
+
+Use functional components and React hooks.
+
+Do not use unnecessary dependencies.
+
+---
+
+# 3. Visual design system
+
+The attached reference image is the primary visual inspiration.
+
+The design should combine:
+
+- Deep pine-green backgrounds.
+- Warm solar-yellow highlights.
+- Lime-green energy indicators.
+- Emerald-green charts and buttons.
+- Soft radial gradients.
+- Subtle glowing circular energy visualizations.
+- Glass-like metric cards.
+- Clean typography.
+- Enterprise-level information hierarchy.
+
+The final result should look like a premium environmental intelligence platform designed for a large insurance enterprise.
+
+## 3.1 Color palette
+
+Use these exact brand colors:
+
+| Color | Hex | Usage |
+|---|---|---|
+| Solar Yellow | #FDE047 | Main highlights, energy indicators |
+| Lime | #A3E635 | Positive metrics, gradient |
+| Emerald | #10B981 | Charts, active states |
+| Pine | #073824 | Main dark brand background |
+| Deep Pine | #052B1C | Darkest backgrounds |
+| Forest | #0B4930 | Cards and navigation |
+| Mint | #D1FAE5 | Light green text and indicators |
+| White | #FFFFFF | Primary text on dark surfaces |
+| Muted Green | #A7C4B4 | Secondary text |
+| Border Green | #245B43 | Card borders |
+| Warning | #F59E0B | Warnings |
+| Danger | #EF4444 | Critical alerts |
+| Background Light | #F5F8F5 | Light theme background |
+
+## 3.2 Main gradient
+
+The primary visual identity should use this gradient:
+
+```css
+background: radial-gradient(
+  circle at center,
+  #FDE047 0%,
+  #A3E635 30%,
+  #10B981 62%,
+  #073824 100%
+);
+```
+
+Use the gradient selectively for:
+
+- Environmental efficiency circular indicators.
+- Hero visualizations.
+- Highlight cards.
+- Energy consumption visualizations.
+- Selected dashboard elements.
+
+Do not use the gradient on every component.
+
+## 3.3 Desktop design
+
+The main design target is desktop and laptop screens.
+
+Support:
+- 1440px desktop.
+- 1280px laptop.
+- 1024px tablet.
+- 768px tablet.
+- 375px mobile.
+
+The desktop layout should have:
+
+- Fixed left sidebar.
+- Top navigation/header.
+- Large content area.
+- Responsive grid-based dashboard.
+- Charts arranged in two or three columns where appropriate.
+
+Do not create a mobile phone UI and simply stretch it to desktop dimensions.
+
+## 3.4 Typography and UI
+
+Use Inter or a similar modern sans-serif font.
+
+Use:
+- Rounded cards with 14–20px radius.
+- Subtle borders.
+- Very light shadows.
+- Smooth hover transitions.
+- Clear spacing.
+- Consistent button sizes.
+- Professional data tables.
+
+Avoid excessive glassmorphism, excessive gradients, unnecessary animations and oversized headings.
+
+The application must look credible in an enterprise sustainability presentation.
+
+---
+
+# 4. Application structure and navigation
+
+Create the following sidebar navigation.
+
+### Main navigation
+
+1. Overview
+2. AI Applications
+3. Usage Monitoring
+4. Environmental Impact
+5. Lifecycle Assessment
+6. Model Comparison
+7. Green Recommendations
+8. AI vs Non-AI Analysis
+9. What-If Simulator
+10. Reports
+
+### Administration
+
+11. Organizations
+12. Team & Users
+13. Data Sources
+14. Settings
+
+The sidebar should show:
+
+- GreenGenAI logo.
+- Application name.
+- Organization selector.
+- Navigation icons.
+- Active navigation indicator.
+- User profile at the bottom.
+- Collapse/expand option.
+
+The organization selector should allow switching between demo organizations.
+
+Use React Router for navigation.
+
+All navigation items must lead to real frontend pages. Do not create dead navigation links.
+
+---
+
+# 5. Dashboard — Overview
+
+Create a visually impressive enterprise dashboard.
+
+Page title:
+
+**Environmental Intelligence Overview**
+
+Subtitle:
+
+Monitor, understand and reduce the environmental footprint of your Generative AI ecosystem.
+
+At the top show:
+
+- Organization name.
+- Reporting period selector.
+- Date range filter.
+- Export report button.
+- Last updated timestamp.
+
+## 5.1 Main KPI cards
+
+Create six KPI cards.
+
+Each card must have an icon, value, unit, comparison with previous period and a small trend indicator.
+
+Use these exact variable names:
+
+```typescript
+interface ImpactSummary {
+  totalEnergyKwh: number;
+  totalCarbonKgCo2e: number;
+  totalWaterLitres: number;
+  totalAiRequests: number;
+  averageEnergyWhPerRequest: number;
+  lifecycleCompletenessPercent: number;
+  previousPeriodCarbonKgCo2e: number;
+  carbonChangePercent: number;
+}
+```
+
+Display:
+
+1. Total Energy — kWh
+2. Carbon Footprint — kg CO₂e
+3. Water Consumption — litres
+4. AI Requests — count
+5. Average Energy per Request — Wh
+6. Lifecycle Data Completeness — %
+
+Use the following initial DEMO values:
+
+```json
+{
+  "totalEnergyKwh": 125.5,
+  "totalCarbonKgCo2e": 48.2,
+  "totalWaterLitres": 1250,
+  "totalAiRequests": 18420,
+  "averageEnergyWhPerRequest": 6.81,
+  "lifecycleCompletenessPercent": 72,
+  "previousPeriodCarbonKgCo2e": 52.6,
+  "carbonChangePercent": -8.37
+}
+```
+
+These are illustrative demo values, not measured real-world Allianz data.
+
+Clearly label the dashboard as DEMO DATA.
+
+## 5.2 Main Green AI efficiency visualization
+
+Create a large circular radial visualization inspired by the attached image.
+
+Center text:
+
+**94.2%**
+
+AI Environmental Efficiency
+
+Use:
+- Solar-yellow center.
+- Lime-green ring.
+- Emerald outer ring.
+- Pine-green surrounding background.
+- Soft radial glow.
+- Animated progress ring.
+
+Around the circle, show three floating metric labels:
+
+- Renewable Energy Share: 82%
+- CO₂e Avoided: 4.2 tonnes
+- AI Workload Status: Optimized
+
+Use this exact interface:
+
+```typescript
+interface GreenEfficiencyMetrics {
+  efficiencyScore: number;
+  renewableEnergySharePercent: number;
+  carbonAvoidedKgCo2e: number;
+  workloadStatus: "OPTIMIZED" | "MODERATE" | "HIGH_IMPACT";
+}
+```
+
+Important: efficiencyScore is a demo indicator for the prototype. Do not represent it as a scientifically standardized universal environmental metric.
+
+## 5.3 Energy consumption trend
+
+Create a responsive Recharts line/area chart.
+
+Title: Energy Consumption Over Time
+
+Show:
+- Energy consumption in kWh.
+- Daily/weekly/monthly selector.
+- Tooltip.
+- Grid.
+- Date labels.
+
+Use the variable:
+
+```typescript
+interface EnergyTrendPoint {
+  timestamp: string;
+  energyKwh: number;
+  carbonKgCo2e: number;
+}
+```
+
+## 5.4 Carbon emissions trend
+
+Create a separate chart:
+
+Title: Carbon Emissions Trend
+
+Show:
+- Carbon emissions.
+- Previous period comparison.
+- Reduction/increase indicator.
+
+Variable:
+
+```typescript
+interface CarbonTrendPoint {
+  timestamp: string;
+  carbonKgCo2e: number;
+  previousPeriodCarbonKgCo2e?: number;
+}
+```
+
+## 5.5 Lifecycle distribution
+
+Create a donut chart showing environmental impact distribution across lifecycle stages.
+
+Use these lifecycle categories:
+
+- DATA_PREPARATION
+- MODEL_TRAINING
+- FINE_TUNING
+- INFERENCE
+- HARDWARE_MANUFACTURING
+- MAINTENANCE
+- END_OF_LIFE
+
+Use this interface:
+
+```typescript
+interface LifecycleImpactBreakdown {
+  stage: LifecycleStage;
+  energyKwh: number | null;
+  carbonKgCo2e: number | null;
+  waterLitres: number | null;
+  dataQuality: DataQuality;
+}
+```
+
+Do not silently treat missing values as zero.
+
+Display unavailable data separately.
+
+## 5.6 Recent activity
+
+Create a table containing:
+
+- Activity.
+- AI application.
+- Organization.
+- Impact.
+- Timestamp.
+- Status.
+
+Example activity:
+
+- Insurance claim summary generated.
+- Model recommendation completed.
+- Carbon assessment updated.
+- Environmental report generated.
+
+---
+
+# 6. AI Applications
+
+Page title: AI Applications
+
+This page manages the GenAI applications registered in the organization.
+
+Create an Add Application button.
+
+Each application card should show:
+
+- Application name.
+- Application description.
+- Application category.
+- AI provider.
+- Model name.
+- Number of requests.
+- Energy consumption.
+- Carbon emissions.
+- Status.
+- Last activity.
+
+Use:
+
+```typescript
+type ApplicationStatus =
+  | "ACTIVE"
+  | "INACTIVE"
+  | "MONITORING"
+  | "ERROR";
+
+type ApplicationCategory =
+  | "INSURANCE_CLAIMS"
+  | "CUSTOMER_SUPPORT"
+  | "DOCUMENT_PROCESSING"
+  | "RISK_ANALYSIS"
+  | "INTERNAL_PRODUCTIVITY"
+  | "OTHER";
+
+interface AiApplication {
+  id: string;
+  organizationId: string;
+  name: string;
+  description: string;
+  category: ApplicationCategory;
+  provider: string;
+  modelId: string;
+  status: ApplicationStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+```
+
+Provide:
+- Search.
+- Category filter.
+- Status filter.
+- Add application modal.
+- Edit application modal.
+- Application details page.
+
+Application IDs must be strings and treated as backend-generated identifiers.
+
+---
+
+# 7. DEMO GENERATIVE AI APPLICATION
+
+This is one of the most important modules.
+
+Build a functional demonstration of an AI-powered insurance claims document summarizer.
+
+The purpose is to demonstrate how an actual GenAI application can be monitored by GreenGenAI.
+
+Page title:
+
+**AI Insurance Claims Assistant**
+
+Subtitle:
+
+Generate structured summaries of insurance claim documents while monitoring their environmental impact.
+
+## 7.1 Interface layout
+
+Create a two-column desktop layout.
+
+LEFT SIDE:
+- Document upload area.
+- Drag-and-drop file upload.
+- Supported formats: PDF, TXT.
+- Maximum file size displayed clearly.
+- Sample document selector.
+- Document preview.
+- Analyze Claim button.
+
+RIGHT SIDE:
+- AI-generated summary.
+- Claim details.
+- Key extracted information.
+- Risk indicators.
+- Processing information.
+
+## 7.2 Sample documents
+
+Create three synthetic sample insurance documents.
+
+1. Vehicle Insurance Claim — CLM-2026-001
+2. Property Damage Claim — CLM-2026-002
+3. Health Insurance Claim — CLM-2026-003
+
+All sample documents must be fictional.
+
+Do not use actual personal information, medical records or real Allianz customer data.
+
+Provide a sample document selector so users can try the demo without uploading anything.
+
+## 7.3 AI analysis workflow
+
+When the user clicks Analyze Claim:
+
+1. Validate the document.
+2. Show a processing indicator.
+3. Submit the document to the API integration layer.
+4. Display the generated summary.
+5. Display extracted claim details.
+6. Display the AI model used.
+7. Display request token usage.
+8. Display processing latency.
+9. Display estimated energy consumption if available.
+10. Display estimated CO₂e if available.
+11. Register the AI request in the monitoring interface.
+
+The result should contain:
+
+```typescript
+interface ClaimSummaryRequest {
+  applicationId: string;
+  documentId?: string;
+  documentText?: string;
+  sampleDocumentId?: string;
+  requestedModelId?: string;
+}
+
+interface ClaimSummaryResponse {
+  requestId: string;
+  applicationId: string;
+  modelId: string;
+  summary: string;
+  claimNumber: string;
+  claimType: string;
+  incidentDate: string;
+  estimatedClaimAmount: number | null;
+  keyFindings: string[];
+  riskIndicators: string[];
+  recommendedNextSteps: string[];
+  inputTokens: number | null;
+  outputTokens: number | null;
+  latencyMs: number;
+  energyWh: number | null;
+  carbonKgCo2e: number | null;
+  dataQuality: DataQuality;
+  generatedAt: string;
+}
+```
+
+Important:
+- The actual Gemini API call must eventually happen through the Java backend.
+- Never expose a Gemini API key in frontend code.
+- Never make up token counts, energy measurements or carbon figures and label them as measured.
+- If running in demo mode, clearly label simulated values.
+- Provide a clear error state if the API is unavailable.
+
+Include a disclaimer:
+
+"AI-generated summaries are intended for demonstration and must be reviewed by a qualified human before any insurance decision."
+
+## 7.4 Demo mode
+
+Create a functional DEMO MODE.
+
+When the backend is unavailable, the application must still demonstrate the complete workflow using mock data.
+
+The demo must:
+- Accept the three synthetic sample documents.
+- Simulate processing.
+- Return realistic fictional summaries.
+- Show mock token usage and processing time.
+- Show clearly labelled estimated environmental impact.
+- Register a simulated usage record.
+
+Use a centralized mock service.
+
+Do not scatter hardcoded values across components.
+
+Provide an environment setting:
+
+```typescript
+VITE_DEMO_MODE=true
+```
+
+When true, use the mock service.
+
+When false, use the real backend API.
+
+---
+
+# 8. Usage Monitoring
+
+Page title:
+
+**AI Usage Monitoring**
+
+This module shows individual GenAI requests.
+
+Create a detailed monitoring table.
+
+Columns:
+
+- Request ID.
+- Application.
+- Organization.
+- Provider.
+- Model.
+- Input Tokens.
+- Output Tokens.
+- Energy (Wh).
+- Carbon (kg CO₂e).
+- Latency (ms).
+- Timestamp.
+- Measurement Quality.
+- Status.
+
+Use:
+
+```typescript
+type RequestStatus =
+  | "SUCCESS"
+  | "FAILED"
+  | "PENDING";
+
+type DataQuality =
+  | "MEASURED"
+  | "PROVIDER_REPORTED"
+  | "ESTIMATED"
+  | "UNKNOWN";
+
+interface AiUsageRecord {
+  id: string;
+  requestId: string;
+  organizationId: string;
+  applicationId: string;
+  provider: string;
+  modelId: string;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  energyWh: number | null;
+  carbonKgCo2e: number | null;
+  waterLitres: number | null;
+  latencyMs: number | null;
+  timestamp: string;
+  dataQuality: DataQuality;
+  status: RequestStatus;
+}
+```
+
+Add:
+- Date filters.
+- Application filters.
+- Provider filters.
+- Model filters.
+- Status filters.
+- Search by request ID.
+- Pagination.
+- Export CSV.
+- Request details drawer.
+
+The request details drawer should display all available metrics, their source and their evidence quality.
+
+---
+
+# 9. Environmental Impact
+
+Page title:
+
+**Environmental Impact Assessment**
+
+Show a detailed impact analysis.
+
+Create three main tabs:
+
+1. Energy
+2. Carbon
+3. Water
+
+## 9.1 Energy tab
+
+Show:
+- Total energy consumption.
+- Average energy per request.
+- Energy by AI application.
+- Energy by AI model.
+- Energy trends.
+- Top energy-consuming applications.
+
+Variables:
+
+```typescript
+interface EnergyImpact {
+  totalEnergyKwh: number;
+  averageEnergyWhPerRequest: number;
+  applicationBreakdown: {
+    applicationId: string;
+    applicationName: string;
+    energyKwh: number | null;
+  }[];
+}
+```
+
+## 9.2 Carbon tab
+
+Show:
+- Total operational CO₂e.
+- Carbon intensity of electricity.
+- Carbon emissions by application.
+- Carbon emissions by provider.
+- Carbon emissions trend.
+- Emissions avoided through optimizations, where supported by a baseline comparison.
+
+Use:
+
+```typescript
+interface CarbonImpact {
+  totalCarbonKgCo2e: number;
+  gridCarbonIntensityGPerKwh: number | null;
+  applicationBreakdown: {
+    applicationId: string;
+    applicationName: string;
+    carbonKgCo2e: number | null;
+  }[];
+}
+```
+
+Show the calculation formula:
+
+CO₂e (kg) = Energy (kWh) × Grid Carbon Intensity (gCO₂e/kWh) ÷ 1000
+
+Make the formula visible in a methodology tooltip.
+
+## 9.3 Water tab
+
+Show:
+- Total water consumption in litres.
+- Water impact by application.
+- Water impact by provider.
+- Water trend.
+
+Use:
+
+```typescript
+interface WaterImpact {
+  totalWaterLitres: number | null;
+  applicationBreakdown: {
+    applicationId: string;
+    applicationName: string;
+    waterLitres: number | null;
+  }[];
+}
+```
+
+Never assume that water consumption can be measured accurately for every cloud API request.
+
+If data is missing, display "Data unavailable" or "Not disclosed".
+
+---
+
+# 10. Lifecycle Assessment
+
+Page title:
+
+**AI Lifecycle Environmental Assessment**
+
+This module is a key differentiating feature.
+
+Show the complete lifecycle of an AI system.
+
+Create a horizontal lifecycle visualization with these stages:
+
+1. Data Preparation
+2. Model Training
+3. Fine-tuning
+4. Deployment & Inference
+5. Maintenance
+6. Hardware Manufacturing
+7. End of Life
+
+Each stage should have:
+
+- Stage name.
+- Energy consumption.
+- Carbon impact.
+- Water impact.
+- Data quality.
+- Evidence source.
+- Last updated timestamp.
+- Completeness status.
+
+Use:
+
+```typescript
+type LifecycleStage =
+  | "DATA_PREPARATION"
+  | "MODEL_TRAINING"
+  | "FINE_TUNING"
+  | "INFERENCE"
+  | "HARDWARE_MANUFACTURING"
+  | "MAINTENANCE"
+  | "END_OF_LIFE";
+
+interface LifecycleRecord {
+  id: string;
+  organizationId: string;
+  applicationId: string;
+  stage: LifecycleStage;
+  energyKwh: number | null;
+  carbonKgCo2e: number | null;
+  waterLitres: number | null;
+  dataQuality: DataQuality;
+  evidenceSource: string | null;
+  methodologyVersion: string;
+  lastUpdatedAt: string;
+  notes: string | null;
+}
+```
+
+Use clear status badges:
+
+- Measured
+- Provider reported
+- Estimated
+- Unknown
+
+Allow users to open each stage and view its evidence and assumptions.
+
+IMPORTANT:
+
+Do not invent training emissions from inference token counts.
+
+Do not show unknown lifecycle data as zero.
+
+Show a lifecycle completeness percentage separately from measurement accuracy.
+
+Include a lifecycle coverage chart and an evidence-quality chart.
+
+---
+
+# 11. Model Comparison
+
+Page title:
+
+**Green AI Model Comparison**
+
+This module compares models for the same task.
+
+Create a model comparison table.
+
+Columns:
+
+- Model.
+- Provider.
+- Energy per request (Wh).
+- Carbon per request (g CO₂e).
+- Average latency (ms).
+- Cost per request.
+- Quality score.
+- Data quality.
+- Recommendation.
+
+Use:
+
+```typescript
+interface ModelBenchmark {
+  modelId: string;
+  modelName: string;
+  provider: string;
+  energyWhPerRequest: number | null;
+  carbonGCo2ePerRequest: number | null;
+  latencyMs: number | null;
+  costPerRequest: number | null;
+  currency: string;
+  qualityScorePercent: number | null;
+  dataQuality: DataQuality;
+}
+```
+
+Include three illustrative demo models:
+
+- Gemini Flash — Fast, lower-impact candidate.
+- Gemini Pro — Higher-capability candidate.
+- Open-source local model — Locally hosted candidate.
+
+Use fictional demo benchmark figures and label them clearly as illustrative.
+
+Create a model selection form:
+
+- Select task type.
+- Minimum acceptable quality.
+- Maximum acceptable latency.
+- Maximum cost.
+- Privacy requirement.
+- Preferred provider.
+
+After clicking Compare Models, show:
+- Lowest-energy candidate.
+- Lowest-carbon candidate.
+- Fastest candidate.
+- Lowest-cost candidate.
+- Best candidate satisfying all selected constraints.
+
+Use an explanation panel showing why a particular model was recommended.
+
+Do not automatically recommend the lowest-energy model if it fails the minimum quality requirement.
+
+---
+
+# 12. Green Recommendations
+
+Page title:
+
+**Green AI Recommendations**
+
+Create a recommendation engine interface.
+
+It should display actionable optimization suggestions.
+
+Examples:
+
+1. Replace a larger model with a smaller model for simple summarization tasks.
+2. Reduce unnecessary prompt tokens.
+3. Introduce response caching for repeated requests.
+4. Use batch processing where appropriate.
+5. Schedule flexible workloads during lower-carbon electricity periods.
+6. Avoid unnecessary repeated model calls.
+7. Use local inference when appropriate and beneficial.
+8. Reduce redundant document processing.
+
+Use:
+
+```typescript
+type RecommendationPriority =
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW";
+
+type RecommendationStatus =
+  | "NEW"
+  | "ACCEPTED"
+  | "REJECTED"
+  | "IMPLEMENTED";
+
+interface GreenRecommendation {
+  id: string;
+  organizationId: string;
+  applicationId: string;
+  title: string;
+  description: string;
+  recommendationType: string;
+  priority: RecommendationPriority;
+  estimatedEnergySavingKwh: number | null;
+  estimatedCarbonSavingKgCo2e: number | null;
+  estimatedCostSaving: number | null;
+  currency: string;
+  status: RecommendationStatus;
+  createdAt: string;
+}
+```
+
+Each recommendation card should show:
+
+- Recommendation title.
+- Explanation.
+- Why it matters.
+- Estimated energy savings.
+- Estimated carbon savings.
+- Estimated cost savings.
+- Priority.
+- Accept button.
+- Reject button.
+- Mark implemented button.
+
+Add a before-and-after comparison panel.
+
+Make it clear that estimated savings are projections until verified with actual measurements.
+
+---
+
+# 13. AI vs Non-AI Analysis
+
+Page title:
+
+**AI vs Traditional Process Assessment**
+
+This is an important feature.
+
+Allow an organization to compare an AI-assisted process with an equivalent traditional non-AI process.
+
+Example:
+
+Traditional insurance claim summarization vs AI-assisted insurance claim summarization.
+
+Inputs:
+
+- Process name.
+- Traditional processing time.
+- AI processing time.
+- Traditional IT energy.
+- AI energy.
+- Human involvement.
+- Number of cases processed.
+- Operational carbon intensity.
+- System boundary notes.
+
+Use:
+
+```typescript
+interface ProcessComparison {
+  id: string;
+  organizationId: string;
+  processName: string;
+  traditionalProcessingTimeMinutes: number | null;
+  aiProcessingTimeMinutes: number | null;
+  traditionalEnergyKwh: number | null;
+  aiEnergyKwh: number | null;
+  traditionalCarbonKgCo2e: number | null;
+  aiCarbonKgCo2e: number | null;
+  casesProcessed: number;
+  systemBoundaryNotes: string;
+  createdAt: string;
+}
+```
+
+Show comparison cards:
+
+- Time saved.
+- Energy difference.
+- Carbon difference.
+- Productivity difference.
+
+Create a side-by-side comparison chart.
+
+Important:
+
+Ensure the comparison uses equivalent functional outcomes and clearly documented system boundaries.
+
+Do not claim AI is greener just because the AI processing time is shorter.
+
+Human labour, infrastructure and relevant system impacts should be considered when data is available.
+
+---
+
+# 14. What-If Simulator
+
+Page title:
+
+**Environmental Impact Simulator**
+
+Create an interactive simulator.
+
+Users should be able to adjust:
+
+- Number of AI requests.
+- Average input tokens.
+- Average output tokens.
+- Model selection.
+- Prompt reduction percentage.
+- Caching percentage.
+- Workload scheduling strategy.
+- Renewable energy share.
+
+Use:
+
+```typescript
+interface SimulationRequest {
+  applicationId: string;
+  modelId: string;
+  numberOfRequests: number;
+  averageInputTokens: number;
+  averageOutputTokens: number;
+  promptReductionPercent: number;
+  cachingPercent: number;
+  renewableEnergySharePercent: number;
+}
+
+interface SimulationResult {
+  baselineEnergyKwh: number;
+  projectedEnergyKwh: number;
+  baselineCarbonKgCo2e: number;
+  projectedCarbonKgCo2e: number;
+  energySavedKwh: number;
+  carbonSavedKgCo2e: number;
+  energyReductionPercent: number;
+  carbonReductionPercent: number;
+  assumptions: string[];
+}
+```
+
+Use sliders and input fields.
+
+Display:
+
+- Baseline impact.
+- Simulated impact.
+- Energy saved.
+- Carbon saved.
+- Percentage reduction.
+
+Create before-and-after charts.
+
+The results must update when the user changes the inputs.
+
+Label results as SIMULATED, not actual measured savings.
+
+Use a consistent calculation engine in the frontend demo. In production, the Java backend will perform the authoritative calculations.
+
+---
+
+# 15. Reports
+
+Page title:
+
+**Environmental Impact Reports**
+
+Create a report management interface.
+
+Report types:
+
+- Monthly Environmental Report.
+- AI Application Footprint Report.
+- Lifecycle Assessment Report.
+- Model Comparison Report.
+- Green Optimization Report.
+- Organization Sustainability Summary.
+
+Use:
+
+```typescript
+interface EnvironmentalReport {
+  id: string;
+  organizationId: string;
+  reportName: string;
+  reportType: string;
+  reportingPeriodStart: string;
+  reportingPeriodEnd: string;
+  generatedAt: string;
+  generatedBy: string;
+  status: "GENERATED" | "PROCESSING" | "FAILED";
+  fileUrl: string | null;
+}
+```
+
+Provide:
+- Generate report modal.
+- Reporting period selection.
+- Application selection.
+- Report preview.
+- Download PDF button.
+- Export CSV option.
+
+In demo mode, generate a sample report using available demo data. Do not create a fake download button that does nothing.
+
+---
+
+# 16. Organizations
+
+Page title:
+
+**Organization Management**
+
+The platform must support multiple organizations.
+
+Examples:
+
+- Allianz Group — Demo Organization
+- Allianz Claims Division — Demo Organization
+- Sample Enterprise Customer — Demo Organization
+
+Use:
+
+```typescript
+interface Organization {
+  id: string;
+  name: string;
+  industry: string;
+  country: string;
+  createdAt: string;
+  status: "ACTIVE" | "INACTIVE";
+}
+```
+
+Create:
+- Organization list.
+- Add organization modal.
+- Edit organization.
+- Organization details.
+- Organization-specific dashboard filters.
+
+All records must contain an organizationId where applicable.
+
+The frontend should always associate records with the currently selected organization.
+
+Never mix records between organizations.
+
+---
+
+# 17. Team and User Management
+
+Create a Team & Users page.
+
+Use:
+
+```typescript
+type UserRole =
+  | "PLATFORM_ADMIN"
+  | "ORG_ADMIN"
+  | "SUSTAINABILITY_MANAGER"
+  | "AI_DEVELOPER"
+  | "CUSTOMER_VIEWER";
+
+interface AppUser {
+  id: string;
+  organizationId: string | null;
+  fullName: string;
+  email: string;
+  role: UserRole;
+  status: "ACTIVE" | "INVITED" | "DISABLED";
+  createdAt: string;
+}
+```
+
+Roles:
+
+PLATFORM_ADMIN:
+- Manages all organizations.
+- Manages platform-level configuration.
+
+ORG_ADMIN:
+- Manages their organization.
+- Manages users and applications.
+
+SUSTAINABILITY_MANAGER:
+- Views impact.
+- Manages lifecycle records.
+- Reviews recommendations.
+- Generates reports.
+
+AI_DEVELOPER:
+- Manages AI applications.
+- Views usage and model comparisons.
+
+CUSTOMER_VIEWER:
+- Read-only access to permitted organization information.
+
+Create a role-based UI structure.
+
+These are frontend permission demonstrations only. Real authorization must be enforced by the Spring Boot backend.
+
+---
+
+# 18. Data Sources
+
+Page title:
+
+**Environmental Data Sources**
+
+Show connected and available environmental data providers.
+
+Include:
+
+- Electricity Maps — Electricity carbon intensity.
+- CodeCarbon — Local workload energy estimation.
+- EcoLogits — Cloud LLM environmental impact estimation.
+- NVIDIA NVML — Supported NVIDIA GPU telemetry.
+- Manual Data Entry — Provider disclosures and lifecycle information.
+
+Use:
+
+```typescript
+interface EnvironmentalDataSource {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  status: "CONNECTED" | "AVAILABLE" | "NOT_CONFIGURED" | "ERROR";
+  lastSyncAt: string | null;
+  sourceType: "API" | "LOCAL_TOOL" | "MANUAL";
+}
+```
+
+Create:
+- Source cards.
+- Connection status.
+- Configure button.
+- Last synchronization timestamp.
+- Data source documentation link.
+
+Do not claim these services are connected merely because they appear on the page.
+
+In demo mode, label their connection state as simulated.
+
+Do not expose API keys.
+
+---
+
+# 19. Settings
+
+Create settings sections:
+
+1. Organization Profile.
+2. Environmental Preferences.
+3. Carbon Calculation Settings.
+4. Notification Preferences.
+5. API Configuration.
+6. Security.
+7. Demo Mode.
+
+Environmental settings should include:
+
+- Default grid carbon intensity.
+- Preferred reporting unit.
+- Default currency.
+- Reporting period.
+- Water impact availability.
+- Methodology version.
+
+Use appropriate labels and validation.
+
+Make it clear when values are organization-provided assumptions rather than independently verified facts.
+
+---
+
+# 20. API CONTRACT — VERY IMPORTANT
+
+The frontend must be prepared for a separately developed Java Spring Boot backend.
+
+Use the following base URL:
+
+```typescript
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://localhost:8080/api/v1";
+```
+
+Create a centralized Axios instance:
+
+```typescript
+// src/services/apiClient.ts
+```
+
+Requirements:
+
+- Set the base URL.
+- Set JSON content type.
+- Support Authorization Bearer tokens.
+- Centralize error handling.
+- Support request timeouts.
+- Handle 401, 403, 404, 500 responses.
+- Do not expose secrets.
+
+Use these API endpoint names exactly.
+
+### Authentication
+
+```text
+POST   /auth/login
+POST   /auth/logout
+POST   /auth/refresh
+GET    /auth/me
+```
+
+### Organizations
+
+```text
+GET    /organizations
+GET    /organizations/{organizationId}
+POST   /organizations
+PUT    /organizations/{organizationId}
+```
+
+### Users
+
+```text
+GET    /organizations/{organizationId}/users
+POST   /organizations/{organizationId}/users
+PUT    /users/{userId}
+```
+
+### AI Applications
+
+```text
+GET    /applications
+GET    /applications/{applicationId}
+POST   /applications
+PUT    /applications/{applicationId}
+DELETE /applications/{applicationId}
+```
+
+### AI Usage Monitoring
+
+```text
+GET    /usage
+GET    /usage/{requestId}
+GET    /usage/summary
+GET    /usage/trends
+```
+
+### AI Insurance Summarizer
+
+```text
+POST   /ai/claims/summarize
+GET    /ai/claims/{requestId}
+```
+
+For document uploads, support multipart/form-data.
+
+### Environmental Impact
+
+```text
+GET    /impact/summary
+GET    /impact/energy
+GET    /impact/carbon
+GET    /impact/water
+GET    /impact/trends
+GET    /impact/application-breakdown
+```
+
+### Lifecycle Assessment
+
+```text
+GET    /lifecycle
+GET    /lifecycle/{recordId}
+POST   /lifecycle
+PUT    /lifecycle/{recordId}
+GET    /lifecycle/completeness
+```
+
+### Model Comparison
+
+```text
+GET    /models
+GET    /models/benchmarks
+POST   /models/compare
+```
+
+### Recommendations
+
+```text
+GET    /recommendations
+GET    /recommendations/{recommendationId}
+POST   /recommendations
+PUT    /recommendations/{recommendationId}/status
+```
+
+### AI vs Non-AI
+
+```text
+GET    /process-comparisons
+POST   /process-comparisons
+GET    /process-comparisons/{comparisonId}
+```
+
+### Simulator
+
+```text
+POST   /simulations
+GET    /simulations/{simulationId}
+```
+
+### Reports
+
+```text
+GET    /reports
+POST   /reports/generate
+GET    /reports/{reportId}
+GET    /reports/{reportId}/download
+```
+
+### Environmental Data Sources
+
+```text
+GET    /data-sources
+POST   /data-sources/{sourceId}/configure
+GET    /data-sources/{sourceId}/status
+```
+
+### Dashboard
+
+```text
+GET    /dashboard/summary
+GET    /dashboard/trends
+GET    /dashboard/recent-activity
+```
+
+Use query parameters consistently:
+
+```text
+organizationId
+applicationId
+startDate
+endDate
+page
+size
+sortBy
+sortDirection
+```
+
+---
+
+# 21. API data model conventions
+
+Follow these conventions throughout the frontend:
+
+- Use camelCase for JSON property names.
+- Use UUID-like string IDs.
+- Use ISO 8601 UTC timestamps.
+- Use numeric values for measurements.
+- Use null for unavailable values.
+- Never use zero to represent unknown data.
+- Use enums for status fields.
+- Use organizationId to associate tenant data.
+- Use applicationId to associate AI application data.
+- Use requestId to identify individual GenAI requests.
+- Use modelId to identify AI models.
+
+Use these shared enums:
+
+```typescript
+type DataQuality =
+  | "MEASURED"
+  | "PROVIDER_REPORTED"
+  | "ESTIMATED"
+  | "UNKNOWN";
+
+type LifecycleStage =
+  | "DATA_PREPARATION"
+  | "MODEL_TRAINING"
+  | "FINE_TUNING"
+  | "INFERENCE"
+  | "HARDWARE_MANUFACTURING"
+  | "MAINTENANCE"
+  | "END_OF_LIFE";
+```
+
+Create all shared interfaces inside:
+
+```text
+src/types/
+```
+
+Suggested files:
+
+```text
+common.types.ts
+auth.types.ts
+organization.types.ts
+user.types.ts
+application.types.ts
+usage.types.ts
+impact.types.ts
+lifecycle.types.ts
+model.types.ts
+recommendation.types.ts
+simulation.types.ts
+report.types.ts
+```
+
+Do not independently redefine the same interface in different components.
+
+---
+
+# 22. Frontend folder structure
+
+Use this modular structure:
+
+```text
+frontend/
+│
+├── public/
+│   ├── logo.svg
+│   └── ...
+│
+├── src/
+│   │
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   ├── charts/
+│   │   ├── dashboard/
+│   │   ├── tables/
+│   │   ├── forms/
+│   │   ├── modals/
+│   │   └── impact/
+│   │
+│   ├── pages/
+│   │   ├── Overview/
+│   │   ├── Applications/
+│   │   ├── UsageMonitoring/
+│   │   ├── EnvironmentalImpact/
+│   │   ├── LifecycleAssessment/
+│   │   ├── ModelComparison/
+│   │   ├── Recommendations/
+│   │   ├── ProcessComparison/
+│   │   ├── Simulator/
+│   │   ├── Reports/
+│   │   ├── Organizations/
+│   │   ├── Users/
+│   │   ├── DataSources/
+│   │   ├── Settings/
+│   │   └── ClaimsAssistant/
+│   │
+│   ├── services/
+│   │   ├── apiClient.ts
+│   │   ├── authService.ts
+│   │   ├── dashboardService.ts
+│   │   ├── applicationService.ts
+│   │   ├── usageService.ts
+│   │   ├── impactService.ts
+│   │   ├── lifecycleService.ts
+│   │   ├── modelService.ts
+│   │   ├── recommendationService.ts
+│   │   ├── simulationService.ts
+│   │   ├── reportService.ts
+│   │   └── claimsService.ts
+│   │
+│   ├── mocks/
+│   │   ├── mockOrganizations.ts
+│   │   ├── mockApplications.ts
+│   │   ├── mockUsage.ts
+│   │   ├── mockImpact.ts
+│   │   ├── mockLifecycle.ts
+│   │   ├── mockModels.ts
+│   │   ├── mockRecommendations.ts
+│   │   ├── mockClaims.ts
+│   │   └── mockReports.ts
+│   │
+│   ├── types/
+│   │
+│   ├── hooks/
+│   │
+│   ├── utils/
+│   │
+│   ├── context/
+│   │
+│   ├── routes/
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+│
+├── .env.example
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+You may add files where necessary, but preserve this separation of responsibilities.
+
+---
+
+# 23. Demo data requirements
+
+Create a consistent demo dataset across the entire application.
+
+Use the following demo organization IDs:
+
+```typescript
+const DEMO_ORGANIZATION_IDS = {
+  ALLIANZ_GROUP: "org_allianz_demo",
+  ALLIANZ_CLAIMS: "org_allianz_claims_demo",
+  SAMPLE_CUSTOMER: "org_customer_demo"
+};
+```
+
+Use these demo application IDs:
+
+```typescript
+const DEMO_APPLICATION_IDS = {
+  CLAIMS_ASSISTANT: "app_claims_assistant",
+  CUSTOMER_SUPPORT: "app_customer_support",
+  DOCUMENT_PROCESSOR: "app_document_processor"
+};
+```
+
+Use these model IDs:
+
+```typescript
+const DEMO_MODEL_IDS = {
+  GEMINI_FLASH: "gemini-flash-demo",
+  GEMINI_PRO: "gemini-pro-demo",
+  LOCAL_MODEL: "local-model-demo"
+};
+```
+
+Create realistic interconnected mock records.
+
+For example:
+
+- The dashboard totals must match the impact data.
+- The usage table must reference actual demo application IDs.
+- Applications must belong to the demo organizations.
+- Recommendations must reference existing applications.
+- Lifecycle records must reference existing applications.
+- Model comparison must use the same model IDs throughout.
+- Reports must reflect the selected organization and reporting period.
+
+Use fictional data consistently.
+
+Do not randomly generate new figures every time a component renders.
+
+Use centralized demo data so the same record has the same value everywhere.
+
+---
+
+# 24. Functionality requirements
+
+Every important control must work.
+
+Implement:
+
+- Sidebar navigation.
+- Organization switching.
+- Date range filtering.
+- Search.
+- Sorting.
+- Pagination.
+- Tabs.
+- Dropdowns.
+- Forms.
+- Form validation.
+- Modal opening and closing.
+- Table filters.
+- CSV export.
+- Report generation in demo mode.
+- Model comparison.
+- Recommendation status updates.
+- Interactive simulator.
+- Sample document selection.
+- Claim summarization demo.
+- Application creation and editing in demo mode.
+- User profile menu.
+- Light/dark theme if feasible.
+
+Provide:
+- Loading states.
+- Empty states.
+- Error states.
+- Success notifications.
+- Confirmation dialogs for destructive actions.
+
+Never leave a button that appears functional but does nothing.
+
+If a feature requires a backend, implement a realistic mock-service workflow and label it DEMO MODE.
+
+---
+
+# 25. Environmental calculation methodology
+
+The frontend should communicate the following scientific principles correctly.
+
+### Operational carbon
+
+CO₂e (kg) = Energy (kWh) × Grid carbon intensity (gCO₂e/kWh) ÷ 1000
+
+### Energy conversion
+
+Energy (kWh) = Energy (Wh) ÷ 1000
+
+### Energy per request
+
+Average energy per request = Total energy (Wh) ÷ Number of requests
+
+### Carbon per request
+
+Carbon per request = Total carbon (g CO₂e) ÷ Number of requests
+
+### Reduction percentage
+
+Reduction (%) = (Baseline − New value) ÷ Baseline × 100
+
+These formulas are for the corresponding comparable system boundaries.
+
+Do not use these operational calculations to claim that the full AI lifecycle has been measured.
+
+Distinguish:
+- Operational impact.
+- Lifecycle impact.
+- Directly measured data.
+- Provider-reported data.
+- Estimates.
+- Unknown values.
+
+Do not claim that a model's training footprint is known if the provider has not disclosed it.
+
+---
+
+# 26. Security and privacy requirements
+
+Even though this is a frontend prototype, prepare the architecture for enterprise security.
+
+- No API keys in frontend source code.
+- No hardcoded production passwords.
+- No real customer documents.
+- No sensitive personal information in demo records.
+- Do not trust frontend role checks as authorization.
+- Keep organization context explicit in API requests.
+- Handle authentication tokens through a centralized authentication layer.
+- Do not expose stack traces or secrets in error messages.
+- Do not log uploaded document contents to the browser console.
+
+Use synthetic insurance documents only.
+
+---
+
+# 27. Environment configuration
+
+Create:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080/api/v1
+VITE_DEMO_MODE=true
+```
+
+Create `.env.example`.
+
+Never commit real secrets.
+
+All frontend services must support both:
+- Demo mode.
+- Backend-connected mode.
+
+---
+
+# 28. Important development instructions
+
+Follow these instructions carefully:
+
+1. Build the entire frontend, not just the dashboard.
+2. Do not stop after generating a homepage.
+3. Implement all listed routes and modules.
+4. Use consistent names and interfaces.
+5. Use the exact API paths specified above.
+6. Do not change the API naming conventions without a clear reason.
+7. Keep all API calls inside service modules.
+8. Keep mock data inside the mocks folder.
+9. Make the app responsive.
+10. Maintain the attached reference image's green-yellow visual identity.
+11. Prioritize desktop layout.
+12. Use reusable components.
+13. Keep the TypeScript code clean and modular.
+14. Do not build a Node.js backend.
+15. Do not connect the frontend directly to Gemini using a public API key.
+16. Do not invent environmental measurements and present them as real.
+17. Make all demo data clearly identifiable as illustrative.
+18. Keep all calculations and data presentation consistent.
+19. Do not leave broken buttons or empty pages.
+20. Ensure the project can run locally using npm install and npm run dev.
+
+---
+
+# 29. Final acceptance checklist
+
+Before considering the frontend complete, verify:
+
+- [ ] All navigation pages exist.
+- [ ] Dashboard displays all six KPIs.
+- [ ] Circular Green AI visualization matches the brand design.
+- [ ] Energy and carbon charts work.
+- [ ] Lifecycle breakdown works.
+- [ ] Applications can be added and edited in demo mode.
+- [ ] Usage monitoring filters work.
+- [ ] Environmental impact tabs work.
+- [ ] Lifecycle stages show evidence quality.
+- [ ] Model comparison works.
+- [ ] Recommendations can change status.
+- [ ] AI vs Non-AI comparison works.
+- [ ] What-If Simulator updates its outputs.
+- [ ] Reports can be generated in demo mode.
+- [ ] Organizations can be switched.
+- [ ] Team and user management screens exist.
+- [ ] Data Sources page exists.
+- [ ] Settings page exists.
+- [ ] Insurance Claims Assistant works using synthetic sample documents.
+- [ ] Demo mode works without a backend.
+- [ ] API service layer is ready for Spring Boot integration.
+- [ ] No API secrets are exposed.
+- [ ] No fake measurements are presented as measured data.
+- [ ] No broken navigation or nonfunctional buttons.
+- [ ] No TypeScript compilation errors.
+- [ ] No major browser console errors.
+- [ ] The application is responsive.
+- [ ] The project can run locally.
+
+## FINAL INSTRUCTION
+
+First establish the application architecture, theme, sidebar, top navigation and shared components.
+
+Then implement all pages and their interactions using centralized demo data.
+
+Do not stop at a visually impressive but functionally empty prototype.
+
+The final application should look like a credible enterprise-grade environmental intelligence product that could be demonstrated to Allianz stakeholders.
+
+The result must be clean, modular, maintainable and ready for integration with a separately developed Java Spring Boot backend.
+
+Project name: GreenGenAI.
+
+Tagline: **Measure. Understand. Optimize. Sustain.**
