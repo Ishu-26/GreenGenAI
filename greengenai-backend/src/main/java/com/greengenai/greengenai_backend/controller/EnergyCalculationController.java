@@ -20,14 +20,7 @@ public class EnergyCalculationController {
     }
 
     @PostMapping("/calculate")
-    @PreAuthorize("""
-        hasAnyRole(
-            'PLATFORM_ADMIN',
-            'ORG_ADMIN',
-            'SUSTAINABILITY_MANAGER',
-            'AI_DEVELOPER'
-        )
-    """)
+    @PreAuthorize("hasAuthority('ROLE_ORG_ADMIN') || hasAuthority('ROLE_PLATFORM_ADMIN') || hasAuthority('ROLE_SUSTAINABILITY_MANAGER') || hasAuthority('ROLE_AI_DEVELOPER')")
     public EnergyCalculationResponse calculate(
             @Valid @RequestBody EnergyCalculationRequest request
     ) {

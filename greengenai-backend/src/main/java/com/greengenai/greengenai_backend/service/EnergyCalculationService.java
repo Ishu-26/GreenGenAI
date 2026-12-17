@@ -1,15 +1,17 @@
+
 package com.greengenai.greengenai_backend.service;
 
 import com.greengenai.greengenai_backend.dto.request.EnergyCalculationRequest;
 import com.greengenai.greengenai_backend.dto.response.EnergyCalculationResponse;
 import com.greengenai.greengenai_backend.entity.AiUsageRecord;
 import com.greengenai.greengenai_backend.entity.EnvironmentalFactor;
+import com.greengenai.greengenai_backend.enums.CalculationStatus;
+import com.greengenai.greengenai_backend.enums.CalculationType;
 import com.greengenai.greengenai_backend.enums.DataQuality;
 import com.greengenai.greengenai_backend.enums.EnergyBasis;
 import com.greengenai.greengenai_backend.enums.EnvironmentalFactorType;
 import com.greengenai.greengenai_backend.repository.AiUsageRecordRepository;
 import com.greengenai.greengenai_backend.repository.EnvironmentalFactorRepository;
-import com.greengenai.greengenai_backend.service.CurrentUserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,18 +37,21 @@ public class EnergyCalculationService {
     private final AiUsageRecordRepository usageRepository;
     private final EnvironmentalFactorRepository factorRepository;
     private final CurrentUserService currentUserService;
+    private final ImpactCalculationAuditService auditService;
 
     public EnergyCalculationService(
             AiUsageRecordRepository usageRepository,
             EnvironmentalFactorRepository factorRepository,
-            CurrentUserService currentUserService
+            CurrentUserService currentUserService,
+            ImpactCalculationAuditService auditService
     ) {
         this.usageRepository = usageRepository;
         this.factorRepository = factorRepository;
         this.currentUserService = currentUserService;
+        this.auditService = auditService;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public EnergyCalculationResponse calculate(
             EnergyCalculationRequest request
     ) {
@@ -73,28 +78,27 @@ public class EnergyCalculationService {
         BigDecimal inputEnergyWh = usageRecord.getEnergyWh();
 
         // 3. Handle missing or unknown energy evidence
-        if (inputEnergyWh == null ||
-                usageRecord.getDataQuality() == null ||
-                usageRecord.getDataQuality() == DataQuality.UNKNOWN) {
+        if (inputEnergyWh == null
+                || usageRecord.getDataQuality() == null
+                || usageRecord.getDataQuality() == DataQuality.UNKNOWN) {
 
-            return new EnergyCalculationResponse(
-                    usageRecord.getId(),
-                    request.regionCode(),
-                    request.energyBasis(),
+            String reason =
+                    "Energy cannot be calculated without known energy evidence.";
+
+            return notCalculated(
+                    request,
+                    usageRecord,
                     inputEnergyWh,
                     null,
                     null,
-                    null,
                     DataQuality.UNKNOWN,
-                    "NOT_CALCULATED",
                     null,
-                    "Energy cannot be calculated without known energy evidence.",
-                    null,
-                    METHODOLOGY_VERSION,
-                    "Energy value is missing or its evidence quality is UNKNOWN."
+                    "Energy value is missing or its evidence quality is UNKNOWN.",
+                    reason
             );
         }
 
+        // 4. Validate energy consumption
         if (inputEnergyWh.signum() < 0) {
             throw new ResponseStatusException(
                     HttpStatus.UNPROCESSABLE_CONTENT,
@@ -102,14 +106,15 @@ public class EnergyCalculationService {
             );
         }
 
-        // 4. Determine calculation date
+        // 5. Determine calculation date
         ZoneId zoneId;
 
         try {
-            zoneId = request.timeZone() == null ||
-                    request.timeZone().isBlank()
+            zoneId = request.timeZone() == null
+                    || request.timeZone().isBlank()
                     ? ZoneOffset.UTC
                     : ZoneId.of(request.timeZone());
+
         } catch (Exception exception) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -124,13 +129,15 @@ public class EnergyCalculationService {
 
         BigDecimal facilityEnergyWh;
         BigDecimal pueValue = null;
-        UUID pueFactorId = null;
-        DataQuality finalQuality = usageRecord.getDataQuality();
+        EnvironmentalFactor pueFactor = null;
+
+        DataQuality finalQuality =
+                usageRecord.getDataQuality();
 
         String assumptions;
         String calculationMethod;
 
-        // 5. Calculate according to energy basis
+        // 6. Calculate according to energy basis
         if (request.energyBasis() == EnergyBasis.FACILITY_TOTAL) {
 
             facilityEnergyWh = inputEnergyWh;
@@ -139,8 +146,8 @@ public class EnergyCalculationService {
                     "Facility energy = supplied facility energy";
 
             assumptions =
-                    "Input energy already includes facility overhead. " +
-                            "PUE was not applied.";
+                    "Input energy already includes facility overhead. "
+                            + "PUE was not applied.";
 
         } else {
 
@@ -153,39 +160,73 @@ public class EnergyCalculationService {
                     );
 
             if (factors.isEmpty()) {
-                throw new ResponseStatusException(
-                        HttpStatus.UNPROCESSABLE_CONTENT,
-                        "No valid PUE factor found for the supplied region and date"
+
+                String reason =
+                        "No valid PUE factor found for the supplied region and date.";
+
+                return notCalculated(
+                        request,
+                        usageRecord,
+                        inputEnergyWh,
+                        null,
+                        null,
+                        usageRecord.getDataQuality(),
+                        "IT equipment energy × PUE",
+                        "PUE factor was unavailable.",
+                        reason
                 );
             }
 
-            EnvironmentalFactor pueFactor = factors.getFirst();
+            pueFactor = factors.getFirst();
 
-            if (!"dimensionless".equalsIgnoreCase(
+            // Validate PUE unit
+            if (pueFactor.getUnit() == null
+                    || !"dimensionless".equalsIgnoreCase(
                     pueFactor.getUnit().trim())) {
 
-                throw new ResponseStatusException(
-                        HttpStatus.UNPROCESSABLE_CONTENT,
-                        "PUE factor must use the dimensionless unit"
+                return notCalculated(
+                        request,
+                        usageRecord,
+                        inputEnergyWh,
+                        null,
+                        pueFactor,
+                        weakerQuality(
+                                usageRecord.getDataQuality(),
+                                pueFactor.getEvidenceQuality()
+                        ),
+                        "IT equipment energy × PUE",
+                        "PUE factor: " + pueFactor.getAssumptions(),
+                        "PUE factor must use the dimensionless unit."
                 );
             }
 
             pueValue = pueFactor.getValue();
-            pueFactorId = pueFactor.getId();
 
-            if (pueValue == null ||
-                    pueValue.compareTo(BigDecimal.ONE) < 0) {
+            // Validate PUE value
+            if (pueValue == null
+                    || pueValue.compareTo(BigDecimal.ONE) < 0) {
 
-                throw new ResponseStatusException(
-                        HttpStatus.UNPROCESSABLE_CONTENT,
-                        "PUE factor must be greater than or equal to 1"
+                return notCalculated(
+                        request,
+                        usageRecord,
+                        inputEnergyWh,
+                        null,
+                        pueFactor,
+                        weakerQuality(
+                                usageRecord.getDataQuality(),
+                                pueFactor.getEvidenceQuality()
+                        ),
+                        "IT equipment energy × PUE",
+                        "PUE factor: " + pueFactor.getAssumptions(),
+                        "PUE factor must be greater than or equal to 1."
                 );
             }
 
+            // Calculate facility energy
             facilityEnergyWh =
                     inputEnergyWh.multiply(pueValue);
 
-            finalQuality = combineQuality(
+            finalQuality = weakerQuality(
                     usageRecord.getDataQuality(),
                     pueFactor.getEvidenceQuality()
             );
@@ -194,11 +235,11 @@ public class EnergyCalculationService {
                     "Facility energy = IT equipment energy × PUE";
 
             assumptions =
-                    "PUE factor: " + pueValue +
-                            ". " + pueFactor.getAssumptions();
+                    "PUE factor: " + pueValue + ". "
+                            + pueFactor.getAssumptions();
         }
 
-        // 6. Convert Wh to kWh
+        // 7. Convert Wh to kWh
         BigDecimal facilityEnergyKwh =
                 facilityEnergyWh.divide(
                         THOUSAND,
@@ -206,7 +247,27 @@ public class EnergyCalculationService {
                         RoundingMode.HALF_UP
                 );
 
-        // 7. Return calculation result
+        // 8. Record successful calculation
+        auditService.record(
+                usageRecord.getOrganization(),
+                usageRecord,
+                CalculationType.ENERGY,
+                CalculationStatus.CALCULATED,
+                request.energyBasis(),
+                request.regionCode(),
+                inputEnergyWh,
+                facilityEnergyKwh,
+                pueFactor,
+                facilityEnergyKwh,
+                "kWh",
+                finalQuality,
+                calculationMethod,
+                METHODOLOGY_VERSION,
+                assumptions,
+                null
+        );
+
+        // 9. Return calculation result
         return new EnergyCalculationResponse(
                 usageRecord.getId(),
                 request.regionCode().trim().toUpperCase(),
@@ -219,13 +280,72 @@ public class EnergyCalculationService {
                 "CALCULATED",
                 calculationMethod,
                 assumptions,
-                pueFactorId,
+                pueFactor == null ? null : pueFactor.getId(),
                 METHODOLOGY_VERSION,
                 null
         );
     }
 
-    private DataQuality combineQuality(
+    // Handles all unsuccessful energy calculation attempts
+    private EnergyCalculationResponse notCalculated(
+            EnergyCalculationRequest request,
+            AiUsageRecord usageRecord,
+            BigDecimal inputEnergyWh,
+            BigDecimal facilityEnergyWh,
+            EnvironmentalFactor factor,
+            DataQuality availableQuality,
+            String calculationMethod,
+            String assumptions,
+            String reason
+    ) {
+
+        // 1. Record unsuccessful calculation
+        auditService.record(
+                usageRecord.getOrganization(),
+                usageRecord,
+                CalculationType.ENERGY,
+                CalculationStatus.NOT_CALCULATED,
+                request.energyBasis(),
+                request.regionCode(),
+                inputEnergyWh,
+                facilityEnergyWh,
+                factor,
+                null,
+                null,
+                availableQuality == null
+                        ? DataQuality.UNKNOWN
+                        : availableQuality,
+                calculationMethod == null
+                        ? "Energy calculation"
+                        : calculationMethod,
+                METHODOLOGY_VERSION,
+                assumptions,
+                reason
+        );
+
+        // 2. Return NOT_CALCULATED response
+        return new EnergyCalculationResponse(
+                usageRecord.getId(),
+                request.regionCode(),
+                request.energyBasis(),
+                inputEnergyWh,
+                factor == null ? null : factor.getValue(),
+                facilityEnergyWh,
+                null,
+                availableQuality == null
+                        ? DataQuality.UNKNOWN
+                        : availableQuality,
+                "NOT_CALCULATED",
+                calculationMethod,
+                assumptions,
+                factor == null ? null : factor.getId(),
+                METHODOLOGY_VERSION,
+                reason
+        );
+    }
+
+    // Returns the weaker evidence quality
+    private DataQuality weakerQuality(
             DataQuality first,
             DataQuality second
     ) {

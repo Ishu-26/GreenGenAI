@@ -46,8 +46,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
+        System.out.println("====== CUSTOM JWT FILTER IS RUNNING ======");
 
         String authHeader = request.getHeader("Authorization");
+        System.out.println(
+                request.getMethod()
+                        + " "
+                        + request.getRequestURI()
+                        + " | Authorization present="
+                        + (authHeader != null)
+        );
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
@@ -71,9 +79,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .orElse(null);
 
                 // Authenticate only active users
-                if (user != null && user.getStatus() == UserStatus.ACTIVE) {
-
-                    // Use current database role, NOT the JWT role
+                if (user == null) {
+                    System.out.println("JWT user not found: " + email);
+                } else if (user.getStatus() != UserStatus.ACTIVE) {
+                    System.out.println("JWT user is not active: "
+                            + email + ", status=" + user.getStatus());
+                } else {
                     String currentRole = user.getRole().name();
 
                     var authorities = List.of(
@@ -94,13 +105,23 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
+
+                    System.out.println(
+                            "Authenticated " + email
+                                    + " with authorities " + authorities
+                                    + " for " + request.getRequestURI()
+                    );
                 }
             }
 
         } catch (JwtException | IllegalArgumentException exception) {
+        System.out.println("JWT validation failed for "
+                + request.getRequestURI()
+                + ": "
+                + exception.getMessage());
 
-            SecurityContextHolder.clearContext();
-        }
+        SecurityContextHolder.clearContext();
+    }
 
         filterChain.doFilter(request, response);
     }
