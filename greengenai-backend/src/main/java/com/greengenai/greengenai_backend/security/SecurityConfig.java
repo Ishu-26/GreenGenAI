@@ -57,6 +57,9 @@ public class SecurityConfig {
                                 "/actuator/info"
                         ).permitAll()
 
+                        // Allow Spring to render the original 401/403/404 error response
+                        .requestMatchers("/error").permitAll()
+
                         // Everything else requires authentication
                         .anyRequest().authenticated()
                 )
